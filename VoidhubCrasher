@@ -1,0 +1,134 @@
+-- SERVICES
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local CoreGui = game:FindFirstChild("CoreGui") or Players.LocalPlayer:WaitForChild("PlayerGui")
+
+-- CLEAN
+pcall(function()
+    if CoreGui:FindFirstChild("Voidhub_Crasher") then
+        CoreGui.Voidhub_Crasher:Destroy()
+    end
+end)
+
+-- GUI
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "Voidhub_Crasher"
+ScreenGui.Parent = CoreGui
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Parent = ScreenGui
+MainFrame.Size = UDim2.new(0,330,0,520)
+MainFrame.Position = UDim2.new(0.5,-165,0.5,-260)
+MainFrame.BackgroundColor3 = Color3.fromRGB(20,15,30)
+MainFrame.BorderSizePixel = 0
+MainFrame.ZIndex = 1
+Instance.new("UICorner",MainFrame).CornerRadius = UDim.new(0,12)
+Instance.new("UIStroke",MainFrame).Color = Color3.fromRGB(130,50,210)
+
+-- HEADER
+local Header = Instance.new("Frame",MainFrame)
+Header.Size = UDim2.new(1,0,0,60)
+Header.BackgroundTransparency = 1
+Header.ZIndex = 2
+
+local Title = Instance.new("TextLabel",Header)
+Title.Text = "Voidhub Crasher"
+Title.Font = Enum.Font.GothamBlack
+Title.TextSize = 18
+Title.TextColor3 = Color3.fromRGB(120,160,255)
+Title.BackgroundTransparency = 1
+Title.Position = UDim2.new(0,15,0,10)
+Title.Size = UDim2.new(1,-60,0,25)
+Title.ZIndex = 3
+Title.TextXAlignment = Enum.TextXAlignment.Left
+
+local Sub = Instance.new("TextLabel",Header)
+Sub.Text = "By jnxy"
+Sub.Font = Enum.Font.Gotham
+Sub.TextSize = 11
+Sub.TextColor3 = Color3.fromRGB(180,180,180)
+Sub.BackgroundTransparency = 1
+Sub.Position = UDim2.new(0,15,0,32)
+Sub.Size = UDim2.new(1,-60,0,15)
+Sub.ZIndex = 3
+Sub.TextXAlignment = Enum.TextXAlignment.Left
+
+-- CONTENT (THIS WAS THE ISSUE)
+local Content = Instance.new("Frame",MainFrame)
+Content.Position = UDim2.new(0,10,0,65)
+Content.Size = UDim2.new(1,-20,1,-85)
+Content.BackgroundColor3 = Color3.fromRGB(15,10,25) -- DEBUG BACKGROUND (VISIBLE)
+Content.BackgroundTransparency = 0.15
+Content.ZIndex = 2
+Content.AutomaticSize = Enum.AutomaticSize.None
+
+local List = Instance.new("UIListLayout",Content)
+List.Padding = UDim.new(0,8)
+List.HorizontalAlignment = Enum.HorizontalAlignment.Center
+List.SortOrder = Enum.SortOrder.LayoutOrder
+
+-- SECTION CREATOR
+local order = 0
+local function Section(height)
+    order += 1
+    local f = Instance.new("Frame")
+    f.Size = UDim2.new(1,0,0,height)
+    f.BackgroundColor3 = Color3.fromRGB(25,20,35)
+    f.BorderSizePixel = 0
+    f.LayoutOrder = order
+    f.ZIndex = 3
+    Instance.new("UICorner",f).CornerRadius = UDim.new(0,8)
+    Instance.new("UIStroke",f).Color = Color3.fromRGB(130,50,210)
+    return f
+end
+
+-- BUTTON
+local function Button(text)
+    local f = Section(45)
+    f.Parent = Content
+
+    local b = Instance.new("TextButton",f)
+    b.Size = UDim2.new(1,0,1,0)
+    b.BackgroundTransparency = 1
+    b.Text = text
+    b.Font = Enum.Font.GothamBold
+    b.TextSize = 14
+    b.TextColor3 = Color3.fromRGB(150,170,255)
+    b.ZIndex = 4
+    return b
+end
+
+local LagBtn = Button("Crash Server")
+local StopBtn = Button("Stop Crash")
+
+-- TOGGLE
+local function Toggle(text)
+    local f = Section(45)
+    f.Parent = Content
+
+    local lbl = Instance.new("TextLabel",f)
+    lbl.Text = text
+    lbl.Font = Enum.Font.GothamBold
+    lbl.TextSize = 13
+    lbl.TextColor3 = Color3.fromRGB(180,170,255)
+    lbl.BackgroundTransparency = 1
+    lbl.Position = UDim2.new(0,15,0,0)
+    lbl.Size = UDim2.new(0.7,0,1,0)
+    lbl.ZIndex = 4
+
+    local bg = Instance.new("Frame",f)
+    bg.Size = UDim2.new(0,40,0,20)
+    bg.Position = UDim2.new(1,-55,0.5,-10)
+    bg.BackgroundColor3 = Color3.fromRGB(60,60,60)
+    bg.ZIndex = 4
+    Instance.new("UICorner",bg).CornerRadius = UDim.new(1,0)
+end
+
+Toggle("Anti-Lag")
+Toggle("Auto Crash")
+Toggle("Speed Boost")
+
+print("Voidhub Crasher loaded successfully")
